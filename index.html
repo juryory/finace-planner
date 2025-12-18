@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能财务规划师 | 您的私人财务教练</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 背景装饰 -->
+    <div class="bg-decoration">
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+        <div class="bg-grid"></div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 20L18 26L28 14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span class="logo-text">财智规划</span>
+            </div>
+            <div class="nav-links">
+                <a href="#calculator" class="nav-link active">财务计算</a>
+                <a href="#how-it-works" class="nav-link">使用指南</a>
+                <a href="#features" class="nav-link">功能特色</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <!-- Hero区域 -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    <span>智能财务分析</span>
+                </div>
+                <h1 class="hero-title">
+                    掌控财务<span class="gradient-text">自由之路</span>
+                </h1>
+                <p class="hero-subtitle">
+                    基于科学算法的个性化资金分配方案，帮助您建立健康的财务习惯，实现财务安全与自由。
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">6+</span>
+                        <span class="stat-label">核心指标分析</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">5</span>
+                        <span class="stat-label">维度资金分配</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">数据本地计算</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 计算器区域 -->
+        <section id="calculator" class="calculator-section">
+            <div class="calculator-container">
+                <!-- 输入面板 -->
+                <div class="input-panel">
+                    <div class="panel-header">
+                        <div class="panel-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                            </svg>
+                        </div>
+                        <h2 class="panel-title">财务状况录入</h2>
+                        <p class="panel-desc">请填写您的财务信息，我们将为您生成个性化分析</p>
+                    </div>
+
+                    <form id="financeForm" class="finance-form">
+                        <!-- 基础信息 -->
+                        <div class="form-section">
+                            <h3 class="section-title">
+                                <span class="section-icon">💰</span>
+                                基础财务信息
+                            </h3>
+                            
+                            <div class="form-group">
+                                <label for="monthlyIncome">税后月收入</label>
+                                <div class="input-wrapper">
+                                    <span class="input-prefix">¥</span>
+                                    <input type="number" id="monthlyIncome" placeholder="例如: 15000" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="monthlyDebt">月固定债务总额</label>
+                                <div class="input-wrapper">
+                                    <span class="input-prefix">¥</span>
+                                    <input type="number" id="monthlyDebt" placeholder="房贷、车贷、消费贷等">
+                                </div>
+                                <span class="input-hint">包括房贷、车贷、消费贷最低还款额等</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="currentSavings">当前流动资产</label>
+                                <div class="input-wrapper">
+                                    <span class="input-prefix">¥</span>
+                                    <input type="number" id="currentSavings" placeholder="储蓄、货币基金等">
+                                </div>
+                                <span class="input-hint">储蓄存款、货币基金等可快速变现资产</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="monthlyExpense">月度必要生活开支</label>
+                                <div class="input-wrapper">
+                                    <span class="input-prefix">¥</span>
+                                    <input type="number" id="monthlyExpense" placeholder="选填，留空自动估算">
+                                </div>
+                                <span class="input-hint">食宿、交通、通讯、医疗等必要支出</span>
+                            </div>
+                        </div>
+
+                        <!-- 扩展信息 -->
+                        <div class="form-section">
+                            <h3 class="section-title">
+                                <span class="section-icon">📊</span>
+                                扩展信息（选填）
+                            </h3>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city">所在城市</label>
+                                    <select id="city">
+                                        <option value="tier1">一线城市</option>
+                                        <option value="tier2" selected>二线城市</option>
+                                        <option value="tier3">三线城市</option>
+                                        <option value="tier4">四线及以下</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="familySize">家庭成员数量</label>
+                                    <select id="familySize">
+                                        <option value="1" selected>1人</option>
+                                        <option value="2">2人</option>
+                                        <option value="3">3人</option>
+                                        <option value="4">4人及以上</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="lifeStage">人生阶段</label>
+                                <div class="life-stage-options">
+                                    <input type="radio" id="stage1" name="lifeStage" value="single" checked>
+                                    <label for="stage1" class="stage-option">
+                                        <span class="stage-icon">👤</span>
+                                        <span>单身</span>
+                                    </label>
+                                    
+                                    <input type="radio" id="stage2" name="lifeStage" value="married">
+                                    <label for="stage2" class="stage-option">
+                                        <span class="stage-icon">💑</span>
+                                        <span>新婚</span>
+                                    </label>
+                                    
+                                    <input type="radio" id="stage3" name="lifeStage" value="parenting">
+                                    <label for="stage3" class="stage-option">
+                                        <span class="stage-icon">👨‍👩‍👧</span>
+                                        <span>育儿</span>
+                                    </label>
+                                    
+                                    <input type="radio" id="stage4" name="lifeStage" value="preRetire">
+                                    <label for="stage4" class="stage-option">
+                                        <span class="stage-icon">🏖️</span>
+                                        <span>退休前</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="riskTolerance">投资风险偏好</label>
+                                <div class="risk-slider-container">
+                                    <input type="range" id="riskTolerance" min="1" max="5" value="3" class="risk-slider">
+                                    <div class="risk-labels">
+                                        <span>保守</span>
+                                        <span>稳健</span>
+                                        <span>成长</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            <span class="btn-text">开始智能分析</span>
+                            <span class="btn-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- 结果面板 -->
+                <div class="result-panel" id="resultPanel">
+                    <div class="result-placeholder">
+                        <div class="placeholder-icon">
+                            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="40" cy="40" r="35" stroke="currentColor" stroke-width="2" stroke-dasharray="8 4"/>
+                                <path d="M25 40h30M40 25v30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>等待分析</h3>
+                        <p>填写左侧财务信息后，点击"开始智能分析"查看您的个性化财务规划方案</p>
+                    </div>
+
+                    <!-- 分析结果 - 初始隐藏 -->
+                    <div class="result-content" id="resultContent" style="display: none;">
+                        <!-- 健康度评分 -->
+                        <div class="health-score-card">
+                            <div class="score-ring">
+                                <svg viewBox="0 0 120 120">
+                                    <circle class="score-ring-bg" cx="60" cy="60" r="54"/>
+                                    <circle class="score-ring-progress" cx="60" cy="60" r="54" id="scoreRing"/>
+                                </svg>
+                                <div class="score-value">
+                                    <span class="score-number" id="healthScore">0</span>
+                                    <span class="score-label">分</span>
+                                </div>
+                            </div>
+                            <div class="score-info">
+                                <h3>财务健康度</h3>
+                                <p class="score-status" id="healthStatus">计算中...</p>
+                                <div class="score-breakdown">
+                                    <div class="breakdown-item">
+                                        <span class="breakdown-label">储蓄安全</span>
+                                        <div class="breakdown-bar">
+                                            <div class="breakdown-fill" id="savingsBar"></div>
+                                        </div>
+                                        <span class="breakdown-value" id="savingsScore">0</span>
+                                    </div>
+                                    <div class="breakdown-item">
+                                        <span class="breakdown-label">债务健康</span>
+                                        <div class="breakdown-bar">
+                                            <div class="breakdown-fill" id="debtBar"></div>
+                                        </div>
+                                        <span class="breakdown-value" id="debtScore">0</span>
+                                    </div>
+                                    <div class="breakdown-item">
+                                        <span class="breakdown-label">收支平衡</span>
+                                        <div class="breakdown-bar">
+                                            <div class="breakdown-fill" id="balanceBar"></div>
+                                        </div>
+                                        <span class="breakdown-value" id="balanceScore">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 风险评估 -->
+                        <div class="risk-assessment-card">
+                            <h3 class="card-title">
+                                <span class="card-icon">⚠️</span>
+                                风险评估
+                            </h3>
+                            <div class="risk-level" id="riskLevel">
+                                <div class="risk-badge high">高风险</div>
+                            </div>
+                            <div class="risk-metrics">
+                                <div class="metric-item">
+                                    <div class="metric-header">
+                                        <span class="metric-name">储蓄覆盖月数</span>
+                                        <span class="metric-value" id="coverageMonths">0</span>
+                                    </div>
+                                    <div class="metric-bar">
+                                        <div class="metric-fill" id="coverageBar"></div>
+                                    </div>
+                                    <span class="metric-hint">建议 ≥ 6个月</span>
+                                </div>
+                                <div class="metric-item">
+                                    <div class="metric-header">
+                                        <span class="metric-name">债务收入比 (DTI)</span>
+                                        <span class="metric-value" id="dtiValue">0%</span>
+                                    </div>
+                                    <div class="metric-bar">
+                                        <div class="metric-fill" id="dtiBar"></div>
+                                    </div>
+                                    <span class="metric-hint">建议 ≤ 40%</span>
+                                </div>
+                                <div class="metric-item">
+                                    <div class="metric-header">
+                                        <span class="metric-name">月度结余率</span>
+                                        <span class="metric-value" id="surplusRate">0%</span>
+                                    </div>
+                                    <div class="metric-bar">
+                                        <div class="metric-fill" id="surplusBar"></div>
+                                    </div>
+                                    <span class="metric-hint">建议 ≥ 20%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 资金分配建议 -->
+                        <div class="allocation-card">
+                            <h3 class="card-title">
+                                <span class="card-icon">📊</span>
+                                月度资金分配建议
+                            </h3>
+                            <div class="allocation-chart">
+                                <div class="donut-chart" id="donutChart">
+                                    <svg viewBox="0 0 200 200">
+                                        <g class="donut-segments" id="donutSegments"></g>
+                                        <circle class="donut-hole" cx="100" cy="100" r="60"/>
+                                    </svg>
+                                    <div class="donut-center">
+                                        <span class="donut-total" id="totalIncome">¥0</span>
+                                        <span class="donut-label">月收入</span>
+                                    </div>
+                                </div>
+                                <div class="allocation-legend" id="allocationLegend">
+                                    <!-- 动态生成 -->
+                                </div>
+                            </div>
+                            <div class="allocation-details" id="allocationDetails">
+                                <!-- 动态生成 -->
+                            </div>
+                        </div>
+
+                        <!-- 投资建议 -->
+                        <div class="investment-card">
+                            <h3 class="card-title">
+                                <span class="card-icon">📈</span>
+                                投资配置建议
+                            </h3>
+                            <div class="investment-type" id="investmentType">
+                                <span class="type-badge">稳健型</span>
+                            </div>
+                            <div class="investment-allocation" id="investmentAllocation">
+                                <!-- 动态生成 -->
+                            </div>
+                        </div>
+
+                        <!-- 行动建议 -->
+                        <div class="action-card">
+                            <h3 class="card-title">
+                                <span class="card-icon">✅</span>
+                                优先行动建议
+                            </h3>
+                            <div class="action-list" id="actionList">
+                                <!-- 动态生成 -->
+                            </div>
+                        </div>
+
+                        <!-- 操作按钮 -->
+                        <div class="result-actions">
+                            <button class="action-btn secondary" onclick="resetCalculator()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                                    <path d="M3 3v5h5"/>
+                                </svg>
+                                重新计算
+                            </button>
+                            <button class="action-btn primary" onclick="saveResult()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                                    <polyline points="17,21 17,13 7,13 7,21"/>
+                                    <polyline points="7,3 7,8 15,8"/>
+                                </svg>
+                                保存方案
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 使用指南 -->
+        <section id="how-it-works" class="guide-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-badge">使用指南</span>
+                    <h2 class="section-title">三步开启财务自由之旅</h2>
+                    <p class="section-desc">简单三步，获取专属于您的财务规划方案</p>
+                </div>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">01</div>
+                        <div class="step-icon">
+                            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="8" y="6" width="32" height="36" rx="2"/>
+                                <line x1="14" y1="14" x2="34" y2="14"/>
+                                <line x1="14" y1="22" x2="34" y2="22"/>
+                                <line x1="14" y1="30" x2="26" y2="30"/>
+                            </svg>
+                        </div>
+                        <h3>录入财务信息</h3>
+                        <p>填写您的收入、债务、储蓄等基本财务数据，系统会智能估算未填写的信息</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">02</div>
+                        <div class="step-icon">
+                            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="24" cy="24" r="18"/>
+                                <path d="M24 14v10l7 7"/>
+                            </svg>
+                        </div>
+                        <h3>智能风险评估</h3>
+                        <p>基于多维度财务指标，系统自动进行风险评估，识别您的财务健康状况</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">03</div>
+                        <div class="step-icon">
+                            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 38l10-10 8 8 18-22"/>
+                                <circle cx="42" cy="8" r="4"/>
+                            </svg>
+                        </div>
+                        <h3>获取分配方案</h3>
+                        <p>获得个性化的月度资金分配建议，包括储蓄、投资、消费等多个维度</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 功能特色 -->
+        <section id="features" class="features-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-badge">功能特色</span>
+                    <h2 class="section-title">智能财务规划的核心优势</h2>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon gradient-1">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                <path d="M2 17l10 5 10-5"/>
+                                <path d="M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <h3>多维度分析</h3>
+                        <p>综合评估储蓄覆盖、债务比率、收支平衡等6+核心指标</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon gradient-2">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                        </div>
+                        <h3>实时计算</h3>
+                        <p>所有计算在本地完成，毫秒级响应，数据不上传服务器</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon gradient-3">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <h3>个性化建议</h3>
+                        <p>根据人生阶段和风险偏好，提供专属财务规划方案</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon gradient-4">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                        </div>
+                        <h3>隐私安全</h3>
+                        <p>所有数据仅存储在您的浏览器本地，绝不外传</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon gradient-5">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="20" x2="12" y2="10"/>
+                                <line x1="18" y1="20" x2="18" y2="4"/>
+                                <line x1="6" y1="20" x2="6" y2="16"/>
+                            </svg>
+                        </div>
+                        <h3>可视化图表</h3>
+                        <p>直观的图表展示，让复杂的财务数据一目了然</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon gradient-6">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14,2 14,8 20,8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                            </svg>
+                        </div>
+                        <h3>行动建议</h3>
+                        <p>提供具体可执行的步骤，帮助您逐步改善财务状况</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 20L18 26L28 14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="logo-text">财智规划</span>
+                    </div>
+                    <p class="footer-desc">智能财务规划工具，助您实现财务自由</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>产品</h4>
+                        <a href="#calculator">财务计算器</a>
+                        <a href="#features">功能特色</a>
+                        <a href="#how-it-works">使用指南</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>资源</h4>
+                        <a href="#">财务知识库</a>
+                        <a href="#">投资入门</a>
+                        <a href="#">债务管理</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>关于</h4>
+                        <a href="#">关于我们</a>
+                        <a href="#">隐私政策</a>
+                        <a href="#">使用条款</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 财智规划. 本工具仅供参考，不构成任何投资建议。</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast通知 -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
